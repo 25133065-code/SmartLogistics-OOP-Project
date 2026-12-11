@@ -4,7 +4,7 @@ Hệ thống **Mô phỏng & Quản lý Vận hành Giao nhận Logistics** — 
 
 ---
 
-## 1. Bài toán & Quy tắc vận hành (Bản chốt cuối)
+## 1. Bài toán & Quy tắc vận hành 
 
 Dự án mô phỏng hoạt động điều phối và giao nhận hàng hóa theo **từng lượt chạy rời rạc (Round/Turn-based)**:
 
