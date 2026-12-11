@@ -1,4 +1,4 @@
-﻿# SmartLogistics-OOP-Project (Phiên bản C#)
+# SmartLogistics-OOP-Project (Phiên bản C#)
 
 Hệ thống **Mô phỏng & Quản lý Vận hành Giao nhận Logistics** — Đồ án môn Lập trình Hướng đối tượng (OOP).
 
@@ -16,14 +16,81 @@ Thay vì chỉ làm các bài toán quản lý thêm/sửa/xóa tĩnh thông th�
   * Đơn hàng đổ về từ file CSV hoặc nhập tay trên Console với 3 mức ưu tiên: **Hỏa tốc khẩn cấp (`Critical`)** $\rightarrow$ **Nhanh (`Express`)** $\rightarrow$ **Tiêu chuẩn (`Standard`)**.
   * Cước phí được tính linh hoạt theo gói cước (**Strategy Pattern**: `StandardPricing` hoặc `ExpressPricing`).
   * Hỗ trợ **gộp 2 đơn hàng có cùng tọa độ giao** thành 1 đơn duy nhất bằng toán tử `+` để tối ưu chuyến xe.
-* **Cơ chế mô phỏng theo nhịp (Tick Simulation):**
-  * Mỗi **1 Tick tương đương 15 phút** thời gian thực trong ngày (`SimulationClock`).
-  * Khi đồng hồ rơi vào khung giờ cao điểm (sáng `07:00–09:00` hoặc chiều `16:30–19:00`), hệ số kẹt xe (`TrafficFactor = 1.5`) tự động kích hoạt, làm giảm tốc độ di chuyển thực tế của xe trên đường.
-  * Hệ thống tự động chọn đơn ưu tiên cao nhất, tìm xe rảnh tại kho có tải trọng phù hợp nhất, điều xe chạy qua từng Tick cho đến khi giao xong (`RemainingKm <= 0`), tính doanh thu/chi phí và xuất báo cáo lợi nhuận.
 
 ---
 
-## 2. Kiến trúc & Cây thư mục dự án
+## 2. Luồng chạy của dự án (Execution Flow)
+
+### A. Sơ đồ tổng quan từ lúc khởi chạy đến lúc xuất báo cáo
+
+```text
+[1. KHỞI ĐỘNG - Program.cs]
+       │
+       ▼  CsvDataService đọc 3 file trong data/input/
+┌─────────────────────────────────────────────────────────────────┐
+│  hubs.csv    ──► List<LogisticsHub>                             │
+│  fleet.csv   ──► LogisticsRepository<DeliveryVehicle>           │
+│  orders.csv  ──► LogisticsRepository<ShippingOrder>             │
+└─────────────────────────────────────────────────────────────────┘
+       │
+       ▼
+[2. MENU CONSOLE TƯƠNG TÁC]
+  ├── [1] Xem danh sách Kho, Xe, Đơn hàng
+  ├── [2] Tạo đơn mới thủ công (kiểm tra Encapsulation)
+  ├── [3] Gộp 2 đơn cùng tọa độ giao (toán tử +)
+  ├── [4] Tra cứu nhanh theo mã ORD-... / VEH-... (ITrackable)
+  └── [5] CHẠY MÔ PHỎNG GIAO HÀNG ──┐
+                                    ▼
+┌─────────────────────────────────────────────────────────────────┐
+│ [3. VÒNG LẶP MÔ PHỎNG THEO TỪNG TICK - SimulationEngine]        │
+│                                                                 │
+│  Bước 3.1: SimulationClock.AdvanceTick()                        │
+│            Cộng +15 phút. Nếu 07:00-09:00 hoặc 16:30-19:00      │
+│            ──► Bật kẹt xe (TrafficFactor = 1.5)                 │
+│                                                                 │
+│  Bước 3.2: Điều phối đơn (Dispatching)                          │
+│            Lọc đơn Pending ─► Xếp theo ưu tiên (Critical trước) │
+│            Tìm xe rảnh tại kho có MaxCapacityKg >= WeightKg     │
+│            Tính quãng đường = (Kho - Đích) ─► Đổi sang InTransit│
+│                                                                 │
+│  Bước 3.3: Di chuyển đa hình (Polymorphism)                     │
+│            Gọi vehicle.MoveNextTick() cho tất cả xe đang chạy   │
+│            RemainingKm -= Tốc độ thực tế (đã trừ hao kẹt xe)    │
+│                                                                 │
+│  Bước 3.4: Trả hàng & Chốt sổ chuyến (Arrival)                  │
+│            Nếu RemainingKm <= 0:                                │
+│            • Đơn đổi trạng thái ──► Delivered                   │
+│            • Tính Doanh thu (IPricingStrategy)                  │
+│            • Tính Chi phí xe (CalculateOperatingCost)           │
+│            • Giải phóng xe về trạng thái Rảnh tại kho           │
+└─────────────────────────────────────────────────────────────────┘
+       │ (Lặp lại đến khi hết đơn Pending & InTransit)
+       ▼
+[4. TỔNG KẾT KPI & XUẤT FILE - data/output/]
+  ├── csharp_delivery_results.csv  (Bảng doanh thu, chi phí, lãi/lỗ từng đơn)
+  └── simulation_log.txt           (Nhật ký chi tiết từng Tick)
+```
+
+### B. Ví dụ thực tế đường đi của 1 đơn hàng (`ORD-001`)
+
+Để dễ hình dung cách các lớp tương tác với nhau trong bộ nhớ, hãy theo dõi đơn **`ORD-001`** (`2.5 kg`, ưu tiên `Critical`, gói `Express`, giao từ `HUB-01` tọa độ `(10, 15)` đến `(14, 18)`):
+
+1. **Nạp dữ liệu:** `CsvDataService` đọc dòng `ORD-001` từ `orders.csv`, gắn chiến lược tính cước `ExpressPricing` và lưu vào `LogisticsRepository<ShippingOrder>` với trạng thái `Pending`.
+2. **Tick 1 (`07:15` — Giờ cao điểm):**
+   * `SimulationClock` tăng lên `07:15` và bật `TrafficFactor = 1.5`.
+   * `SimulationEngine` thấy `ORD-001` có độ ưu tiên cao nhất (`Critical`), hỏi kho `HUB-01` tìm xe rảnh chở được `2.5 kg`.
+   * Kho cấp phát xe máy **`VEH-M01`** (tải tối đa `30 kg`, tốc độ gốc `12 km/Tick`).
+   * Toán tử `-` trên `GeoCoordinate` tính khoảng cách: $\sqrt{(14-10)^2 + (18-15)^2} = 5.0\text{ km}$.
+   * `VEH-M01` nhận đơn (`IsAvailable = false`, `RemainingKm = 5.0`), đơn chuyển sang `InTransit`.
+3. **Di chuyển trong Tick 1:**
+   * Gọi đa hình `VEH-M01.MoveNextTick()`: Vì là xe máy nên ít bị kẹt xe (tốc độ thực tế còn `9.6 km/Tick` > `5.0 km`), xe chạy một mạch tới đích (`RemainingKm = 0`).
+4. **Hoàn tất giao hàng:**
+   * `ORD-001` chuyển sang `Delivered`.
+   * Hệ thống ghi nhận doanh thu từ `ExpressPricing`, trừ chi phí vận hành của `VEH-M01`, giải phóng `VEH-M01` về trạng thái rảnh để nhận đơn tiếp theo ở Tick 2.
+
+---
+
+## 3. Kiến trúc & Cây thư mục dự án
 
 Dự án được tổ chức theo kiến trúc phân tầng gọn gàng gồm **12 lớp nghiệp vụ + 2 Interface + 2 Enum** (vượt chuẩn tối thiểu 7 lớp của môn học, tách bạch dữ liệu, mô hình và dịch vụ để dễ bảo trì và chuyển đổi sang Java sau này):
 
@@ -75,7 +142,7 @@ SmartLogistics-OOP-Project/
 
 ---
 
-## 3. Bảng ánh xạ toàn bộ yêu cầu OOP
+## 4. Bảng ánh xạ toàn bộ yêu cầu OOP
 
 | Cơ chế OOP | Thành phần áp dụng | Cách triển khai thực tế trong code |
 | :--- | :--- | :--- |
@@ -89,20 +156,7 @@ SmartLogistics-OOP-Project/
 
 ---
 
-## 4. Dữ liệu đầu vào & đầu ra (`data/`)
-
-### Dữ liệu đầu vào (`data/input/`)
-1. **`hubs.csv`:** Khai báo mã kho, tên kho và tọa độ `(X, Y)`.
-2. **`fleet.csv`:** Khai báo mã xe, loại xe (`Motorbike` hoặc `BoxTruck`), kho trực thuộc, tải trọng tối đa (kg), tốc độ cơ bản (km/Tick) và hệ số phụ phí (`ExtraParam`).
-3. **`orders.csv`:** Khai báo mã đơn, kho xuất phát, tọa độ giao `(DestX, DestY)`, khối lượng (kg), mức ưu tiên (`Standard`, `Express`, `Critical`) và gói cước (`Standard`, `Express`).
-
-### Dữ liệu đầu ra (`data/output/`)
-1. **`csharp_delivery_results.csv`:** Xuất toàn bộ kết quả sau mô phỏng gồm mã đơn, xe phụ trách, trạng thái cuối cùng, doanh thu cước, chi phí vận hành và lợi nhuận ròng.
-2. **`simulation_log.txt`:** Lưu lại toàn bộ diễn biến điều xe, kẹt xe và giao hàng thành công qua từng Tick.
-
----
-
-## 5. Hướng dẫn chạy & Các chức năng trên Console
+## 5. Hướng dẫn chạy & Quy tắc làm việc nhóm
 
 ### Cách khởi chạy
 * **Trên Visual Studio:** Mở file `SmartLogistics-OOP-Project.slnx` và nhấn **`F5`** (hoặc **`Ctrl + F5`**).
@@ -111,18 +165,7 @@ SmartLogistics-OOP-Project/
   dotnet run
   ```
 
-### Menu chức năng chính
-1. **Xem tổng quan hệ thống:** Hiển thị danh sách Kho, Đội xe (tình trạng rảnh/bận) và danh sách Đơn hàng hiện có.
-2. **Tạo đơn hàng mới thủ công:** Nhập thông tin đơn mới trực tiếp trên Console *(dùng để kiểm thử cơ chế chặn dữ liệu sai của Encapsulation)*.
-3. **Gộp 2 đơn hàng cùng điểm đến:** Chọn 2 đơn `Pending` có cùng tọa độ giao để gộp thành 1 đơn bằng toán tử `+`.
-4. **Tra cứu nhanh theo mã (`ITrackable`):** Nhập bất kỳ mã `ORD-...` hoặc `VEH-...` để xem vị trí và trạng thái hiện tại thông qua `LogisticsRepository<T>`.
-5. **Chạy mô phỏng giao hàng:** Cho phép chạy từng bước (**1 Tick**) để quan sát chi tiết hoặc **chạy tự động** đến khi hoàn tất toàn bộ đơn hàng.
-6. **Báo cáo KPI & Xuất file:** Thống kê tổng đơn giao thành công, tổng doanh thu, tổng chi phí, lợi nhuận ròng và xuất ra thư mục `data/output/`.
-
----
-
-## 6. Quy tắc làm việc nhóm trên GitHub
-
+### Quy tắc làm việc nhóm trên GitHub
 * **Trước khi bắt đầu code:** Luôn kéo phiên bản mới nhất về máy để tránh xung đột file:
   ```bash
   git pull origin main
