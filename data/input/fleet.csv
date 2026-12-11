@@ -1,4 +1,4 @@
-﻿VehicleId,VehicleType,HomeHubId,MaxCapacityKg,SpeedKmPerTick,ExtraParam
+VehicleId,Type,HubId,MaxCapacityKg,SpeedKmPerRound,FuelSurchargeRate
 VEH-M01,Motorbike,HUB-01,30,12,0
 VEH-M02,Motorbike,HUB-01,30,12,0
 VEH-T01,BoxTruck,HUB-01,1500,8,0.25
