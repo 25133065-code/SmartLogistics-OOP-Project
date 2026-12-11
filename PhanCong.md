@@ -1,13 +1,11 @@
-# Phân Công Nhiệm Vụ Nhóm (3 Thành Viên)
-
-Nguyên tắc chia việc: **Mỗi người phụ trách trọn vẹn một cụm nghiệp vụ liên kết chặt chẽ với nhau**, đảm bảo khối lượng code ngang nhau và ai cũng nắm vững các cơ chế OOP cốt lõi để tự tin trả lời vấn đáp trước giảng viên.
+# Phân Công Nhiệm Vụ Nhóm 
 
 ---
 
 ## 1. Bảng phân chia module chi tiết
 
-### Thành viên 1: Tầng Lõi, Đơn hàng & Chiến lược tính cước (Core & Cargo)
-* **Các file phụ trách (8 file nhỏ & vừa):**
+### Trần Minh Thắng: Tầng Lõi, Đơn hàng & Chiến lược tính cước (Core & Cargo)
+* **Các file phụ trách (8 file):**
   1. `Models/Enums/OrderStatus.cs`
   2. `Models/Enums/CargoPriority.cs`
   3. `Interfaces/ITrackable.cs`
@@ -23,7 +21,7 @@ Nguyên tắc chia việc: **Mỗi người phụ trách trọn vẹn một cụ
 
 ---
 
-### Thành viên 2: Đội phương tiện, Kho bãi & Kho lưu trữ Generic (Fleet, Hub & Generics)
+### Hữu An: Đội phương tiện, Kho bãi & Kho lưu trữ Generic (Fleet, Hub & Generics)
 * **Các file phụ trách (5 lớp cốt lõi):**
   1. `Models/Fleet/DeliveryVehicle.cs` (`abstract class`)
   2. `Models/Fleet/MotorbikeCourier.cs`
@@ -37,7 +35,7 @@ Nguyên tắc chia việc: **Mỗi người phụ trách trọn vẹn một cụ
 
 ---
 
-### Thành viên 3: Bộ não Điều phối, Xử lý File CSV & Giao diện Console (Engine, I/O & UI)
+### Hạo Nhiên: Bộ não Điều phối, Xử lý File CSV & Giao diện Console (Engine, I/O & UI)
 * **Các file phụ trách (4 lớp điều phối & giao diện):**
   1. `Services/SimulationClock.cs` (`static class`)
   2. `Services/SimulationEngine.cs`
