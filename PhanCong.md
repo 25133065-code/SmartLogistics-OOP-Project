@@ -5,7 +5,7 @@
 ## 1. Bảng phân chia module chi tiết
 
 ### Trần Minh Thắng: Tầng Lõi, Đơn hàng & Chiến lược tính cước (Core & Cargo)
-* **Các file phụ trách (8 file nhỏ & vừa):**
+* **Các file phụ trách:**
   1. `Models/Enums/OrderStatus.cs`
   2. `Models/Enums/CargoPriority.cs`
   3. `Interfaces/ITrackable.cs`
@@ -25,12 +25,12 @@
 * **Các file phụ trách (5 lớp cốt lõi):**
   1. `Models/Fleet/DeliveryVehicle.cs` (`abstract class`)
   2. `Models/Fleet/MotorbikeCourier.cs` *(tốc độ `12 km/lượt`, phí `2.000đ/km`)*
-  3. `Models/Fleet/BoxTruck.cs` *(tốc độ `8 km/lượt`, phí `5.000đ/km` + phụ phí nhiên liệu `FuelSurchargeRate`)*
+  3. `Models/Fleet/BoxTruck.cs` *(tốc độ `8 km/lượt`, phí `5.000đ/km` nhân hệ số phụ phí nhiên liệu `FuelSurchargeRate`)*
   4. `Models/Facilities/LogisticsHub.cs`
   5. `Generics/LogisticsRepository.cs` (`Generic <T>`)
 * **Cơ chế OOP đảm nhiệm khi vấn đáp:**
   * **Abstract Class & Inheritance:** Lớp trừu tượng `DeliveryVehicle` và 2 lớp kế thừa `MotorbikeCourier`, `BoxTruck`.
-  * **Virtual / Override & Polymorphism:** Ghi đè `CalculateOperatingCost()` (dùng `FuelSurchargeRate = 0.25`) và `MoveNextRound()` cho từng loại xe.
+  * **Virtual / Override & Polymorphism:** Ghi đè `CalculateOperatingCost()` (dùng `FuelSurchargeRate`) và cài đặt `MoveNextRound()` cho từng loại xe.
   * **Generics:** Xây dựng `LogisticsRepository<T> where T : class, ITrackable` dùng chung cho cả Xe và Đơn hàng.
 
 ---
@@ -39,7 +39,7 @@
 * **Các file phụ trách (4 lớp điều phối & giao diện):**
   1. `Services/SimulationClock.cs` (`static class` đếm lượt)
   2. `Services/SimulationEngine.cs` *(điều phối xe, tự động gộp đơn trùng tọa độ, chạy lượt & tính KPI)*
-  3. `Services/CsvDataService.cs` *(đọc CSV đầu vào & xuất CSV/Log đầu ra)*
+  3. `Services/CsvDataService.cs` *(đọc CSV đầu vào với cột `FuelSurchargeRate` & xuất CSV/Log đầu ra)*
   4. `Program.cs` *(Menu Console gồm chức năng Thêm Kho / Thêm Xe / Thêm Đơn hàng)*
 * **Cơ chế OOP đảm nhiệm khi vấn đáp:**
   * **Static Class:** Quản lý bộ đếm lượt chạy `SimulationClock`.
@@ -51,7 +51,7 @@
 ## 2. Thứ tự hoàn thành & Điểm bàn giao (Để không ai bị kẹt code)
 
 ```text
-[MỐC 1 - BẮT BUỘC XONG TRƯỚC] ──► Thắng
+[MỐC 1 - BẮT BUỘC XONG TRƯỚC] ──► Trần Minh Thắng
    Hoàn thành: OrderStatus, CargoPriority, ITrackable, IPricingStrategy,
                GeoCoordinate, ShippingOrder, StandardPricing, ExpressPricing.
    Lý do: Thành viên 2 cần ITrackable & ShippingOrder để viết lớp Xe;
