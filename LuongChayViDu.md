@@ -4,7 +4,7 @@ Tài liệu này mô tả chi tiết từng bước cách **SmartLogistics** n�
 
 ---
 
-## Tình huống 1: Khởi động & Nạp dữ liệu từ CSV (Gán trạng thái mặc định)
+## Bước 1: Khởi động & Nạp dữ liệu từ CSV (Gán trạng thái mặc định)
 
 Khi chạy `Program.cs`, `CsvDataService` đọc 3 file trong `data/input/` và chuyển thành các đối tượng trong RAM. Các trường trạng thái động không lưu trong CSV mà được **Constructor tự động khởi tạo**:
 
@@ -34,7 +34,7 @@ Giả sử có **5 đơn hàng** đổ về hệ thống:
 
 ---
 
-## Tình huống 2: Thêm dữ liệu tay & Tự động gộp đơn (Menu `[2]` và `[3]`)
+## Bước 2: Thêm dữ liệu tay & Tự động gộp đơn (Menu `[2]` và `[3]`)
 
 ### 2.1. Thêm Kho / Xe / Đơn hàng mới (Menu `[2]`)
 * Người dùng có thể nhập thêm Kho mới, Xe mới (`MotorbikeCourier` hoặc `BoxTruck`) hoặc Đơn hàng mới trực tiếp trên Console.
@@ -57,7 +57,7 @@ Khi chọn chức năng `[3]`, `SimulationEngine` quét toàn bộ đơn `Pendin
 
 ---
 
-## Tình huống 3: Chạy giao hàng đa kho & Xếp hàng chờ xe (Menu `[5]`)
+## Bước 3: Chạy giao hàng đa kho & Xếp hàng chờ xe (Menu `[5]`)
 
 **Nguyên tắc điều phối trong mỗi lượt (`RunNextRound`):**
 * **Đa kho song song:** Tất cả các kho (`HUB-01`, `HUB-02`) hoạt động đồng thời trong cùng 1 lượt. Kho nào có đơn và có xe rảnh tại kho đó là xuất phát ngay, không phải chờ kho khác.
