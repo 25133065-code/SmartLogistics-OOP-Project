@@ -119,7 +119,7 @@ SmartLogistics-OOP-Project/
 
 ## 4. Đặc tả chi tiết các Lớp, Interface & Enum
 
-### 4.1. Cụm Tầng Lõi, Đơn hàng & Tính cước (Thành viên 1)
+### 4.1. Cụm Tầng Lõi, Đơn hàng & Tính cước - Trần Minh Thắng
 
 | Thành phần | Loại | Thuộc tính (Properties) | Phương thức & Toán tử (Methods / Operators) |
 | :--- | :--- | :--- | :--- |
@@ -134,7 +134,7 @@ SmartLogistics-OOP-Project/
 
 ---
 
-### 4.2. Cụm Đội phương tiện, Kho bãi & Kho lưu trữ Generic (Thành viên 2)
+### 4.2. Cụm Đội phương tiện, Kho bãi & Kho lưu trữ Generic - Hữu An
 
 | Thành phần | Loại | Thuộc tính (Properties) | Phương thức (Methods) |
 | :--- | :--- | :--- | :--- |
@@ -146,7 +146,7 @@ SmartLogistics-OOP-Project/
 
 ---
 
-### 4.3. Cụm Điều phối, Xử lý File CSV & Giao diện Console (Thành viên 3)
+### 4.3. Cụm Điều phối, Xử lý File CSV & Giao diện Console - Lê Hạo Nhiên
 
 | Thành phần | Loại | Thuộc tính (Properties) | Phương thức (Methods) |
 | :--- | :--- | :--- | :--- |
