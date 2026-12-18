@@ -5,73 +5,73 @@ using SmartLogistics.Models.Cargo;
 using SmartLogistics.Models.ValueObjects;
 namespace SmartLogistics.Models.Fleet
 {
-    pubic abstract class DeliveryVehicle : ITrackable
+    public abstract class DeliveryVehicle : ITrackable
     {
-        private string VehicleId;
-        private string TrackingId;
-        private string HubId;
-        private double MaxCapacityKg;
-        private double SpeedKmPerRound;
-        private GeoCoordinate HubLocation;
-        private GeoCoordinate CurrentLocation;
-        private double RemainingKm;
-        private bool IsAvailable;
-        private ShippingOrder? CurrentOrder;
+        private string sVehicleId;
+        private string sTrackingId;
+        private string sHubId;
+        private double dMaxCapacityKg;
+        private double dSpeedKmPerRound;
+        private GeoCoordinate GHubLocation;
+        private GeoCoordinate GCurrentLocation;
+        private double dRemainingKm;
+        private bool bIsAvailable;
+        private ShippingOrder? SCurrentOrder;
 
 
         public string VehicleId
         {
-            get { return VehicleId; }
+            get { return sVehicleId; }
         }
 
         public string HubId
         {
-            get { return HubId; }
+            get { return sHubId; }
         }
 
         public string TrackingId
         {
-            get { return TrackingId; }
+            get { return sTrackingId; }
         }
 
         public double MaxCapacityKg
         {
-            get { return MaxCapacityKg; }
+            get { return dMaxCapacityKg; }
         }
 
         public double SpeedKmPerRound
         {
-            get { return SpeedKmPerRound; }
+            get { return dSpeedKmPerRound; }
         }
 
         public GeoCoordinate HubLocation
         {
 
-            get { return HubLocation; }
+            get { return GHubLocation; }
         }
 
         public GeoCoordinate CurrentLocation
         {
-            get { return CurrentLocation; }
-            protected set { CurrentLocation = value; }
+            get { return GCurrentLocation; }
+            protected set { GCurrentLocation = value; }
         }
 
         public double RemainingKm
         {
-            get { return RemainingKm; }
-            protected set { RemainingKm = value; }
+            get { return dRemainingKm; }
+            protected set { dRemainingKm = value; }
         }
 
         public bool IsAvailable
         {
-            get { return IsAvailable; }
-            protected set { IsAvailable = value; }
+            get { return bIsAvailable; }
+            protected set { bIsAvailable = value; }
         }
 
         public ShippingOrder? CurrentOrder
         {
-            get { return CurrentOrder; }
-            protected set { CurrentOrder = value; }
+            get { return SCurrentOrder; }
+            protected set { SCurrentOrder = value; }
         }
 
 
