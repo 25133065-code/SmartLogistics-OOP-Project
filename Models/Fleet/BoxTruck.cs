@@ -9,7 +9,7 @@ namespace SmartLogistics.Models.Fleet
         {
             get { return dFuelSurchargeRate; }
         }
-        public BoxTruck(string VehicleId, string HubId, GeoCoordinate HubLocation, double MaxCapacityKg, double FuelSurchargeRate, double SpeedPerRound)
+        public BoxTruck(string VehicleId, string HubId, GeoCoordinate HubLocation, double MaxCapacityKg, double SpeedPerRound, double FuelSurchargeRate )
                 : base(VehicleId, HubId, HubLocation, MaxCapacityKg, SpeedPerRound)
         {
             dFuelSurchargeRate = FuelSurchargeRate;
