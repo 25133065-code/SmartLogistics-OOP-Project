@@ -41,12 +41,35 @@ namespace SmartLogistics.Models.Facilities
 
         public void AddVehicle(DeliveryVehicle vehicle)
         {
-
+            LVehicles.Add(vehicle);
         }
 
         public DeliveryVehicle? FindAvailableVehicle(double weightKg)
         {
+            DeliveryVehicle? ChonDuoc = null;
+            foreach (DeliveryVehicle vehicle in LVehicles)
+            {
+                if (vehicle.IsAvailable == false)
+                {
+                    continue;
+                }
 
+                if (vehicle.MaxCapacityKg < weightKg)
+                {
+                    continue;
+                }
+
+                if (ChonDuoc == null)
+                {
+                    ChonDuoc = vehicle;
+                }
+                else if (vehicle.MaxCapacityKg < ChonDuoc.MaxCapacityKg)
+                {
+                    ChonDuoc = vehicle;
+                }
+            }
+
+            return ChonDuoc;
         }
     }
 }
