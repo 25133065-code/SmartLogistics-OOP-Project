@@ -2,7 +2,7 @@ using System;
 using SmartLogistics.Interfaces;
 namespace SmartLogistics.Generics
 {
-    public class LogisticsReponsitory<T> where T : class, ITrackable
+    public class LogisticsRepository<T> where T : class, ITrackable
     {
         private List<T> lItems;
 
@@ -11,7 +11,7 @@ namespace SmartLogistics.Generics
             get { return lItems.Count; }
         }
 
-        public LogisticsReponsitory()
+        public LogisticsRepository()
         {
             lItems = new List<T>();
         }
