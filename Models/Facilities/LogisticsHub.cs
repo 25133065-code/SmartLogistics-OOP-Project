@@ -3,7 +3,7 @@ using SmartLogistics.Models.Fleet;
 using SmartLogistics.Models.ValueObjects;
 namespace SmartLogistics.Models.Facilities
 {
-    public class LogicticsHub
+    public class LogisticsHub
     {
         private string sHubId;
         private string sName;
@@ -30,7 +30,7 @@ namespace SmartLogistics.Models.Facilities
             get { return LVehicles; }
         }
 
-        public LogicticsHub(string HubId, string Name, GeoCoordinate Location)
+        public LogisticsHub(string HubId, string Name, GeoCoordinate Location)
         {
             sHubId = HubId;
             sName = Name;
