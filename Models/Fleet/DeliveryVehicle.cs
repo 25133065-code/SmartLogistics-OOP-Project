@@ -1,5 +1,4 @@
 using System;
-using System.Security.Cryptography.X509Certificates;
 using SmartLogistics.Interfaces;
 using SmartLogistics.Models.Cargo;
 using SmartLogistics.Models.Enums;
@@ -75,7 +74,7 @@ namespace SmartLogistics.Models.Fleet
         }
 
 
-        protected DeliveryVehicle(string VehicleId, string HubId, double MaxCapacityKg, double SpeedKmPerRound, GeoCoordinate HubLocation)//đủ tham số cho BoxTruck, MotorbikeCourier
+        protected DeliveryVehicle(string VehicleId, string HubId, GeoCoordinate HubLocation, double MaxCapacityKg, double SpeedKmPerRound)//đủ tham số cho BoxTruck, MotorbikeCourier
         {
             sVehicleId = VehicleId;
             sHubId = HubId;
