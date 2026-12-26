@@ -5,3 +5,6 @@ ORD-003,HUB-01,12,20,12.0,Express,Express
 ORD-004,HUB-01,18,16,8.0,Critical,Express
 ORD-005,HUB-02,6,12,18.5,Standard,Standard
 ORD-006,HUB-02,15,20,320.0,Express,Express
+ORD-007,HUB-01,14,18,4.0,Standard,Standard
+ORD-008,HUB-02,20,20,10.0,Express,Express
+ORD-009,HUB-01,15,20,2000.0,Standard,Standard
